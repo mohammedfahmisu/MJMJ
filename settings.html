@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الإعدادات - MicroPOS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body onload="seedIfEmpty(); requireAuth(); sidebar('settings');">
+<button class="btn btn-muted toggle">القائمة</button>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="title">MicroPOS</div>
+      <span class="version">v2.0</span>
+    </div>
+    <div class="badge">المتجر: <b id="storeName">—</b></div>
+    <nav class="nav"></nav>
+    <div class="side-bottom">
+      <button class="btn btn-danger" id="btnLogout">تسجيل خروج</button>
+      <button class="btn btn-muted" id="btnExport">تصدير نسخة</button>
+      <label class="btn btn-muted">استيراد<input id="fileImport" type="file" accept="application/json" style="display:none"></label>
+    </div>
+  </aside>
+  <main class="content"><div class="container">
+    
+<div class="card"><h3>إعدادات المتجر</h3>
+  <form id="setForm" class="grid grid-3">
+    <div><label>اسم المتجر</label><input name="storeName"></div>
+    <div><label>العملة</label><input name="currency" value="₪"></div>
+    <div><label>نسبة الضريبة الافتراضية %</label><input name="tax" type="number" step="0.01" value="0"></div>
+    <div style="grid-column:1/-1" class="grid"><button class="btn btn-primary" type="submit">حفظ</button></div>
+  </form>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', ()=>{
+  const s = getSettings(); const f=document.getElementById('setForm');
+  f.storeName.value = s.storeName||''; f.currency.value = s.currency||'₪'; f.tax.value = s.tax||0;
+  f.addEventListener('submit',(e)=>{ e.preventDefault(); setSettings({storeName:f.storeName.value, currency:f.currency.value, tax:+f.tax.value||0}); });
+});
+</script>
+
+  </div></main>
+</div>
+<div class="toast"></div>
+<script src="app.js"></script>
+</body></html>

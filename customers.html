@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العملاء - MicroPOS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body onload="seedIfEmpty(); requireAuth(); sidebar('customers');">
+<button class="btn btn-muted toggle">القائمة</button>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="title">MicroPOS</div>
+      <span class="version">v2.0</span>
+    </div>
+    <div class="badge">المتجر: <b id="storeName">—</b></div>
+    <nav class="nav"></nav>
+    <div class="side-bottom">
+      <button class="btn btn-danger" id="btnLogout">تسجيل خروج</button>
+      <button class="btn btn-muted" id="btnExport">تصدير نسخة</button>
+      <label class="btn btn-muted">استيراد<input id="fileImport" type="file" accept="application/json" style="display:none"></label>
+    </div>
+  </aside>
+  <main class="content"><div class="container">
+    
+<div class="card">
+  <form onsubmit="addPersonFromForm('customers',event)" class="grid grid-3">
+    <div><label>الاسم</label><input name="name" required></div>
+    <div><label>الجوال</label><input name="phone"></div>
+    <div style="align-self:end"><button class="btn btn-success">إضافة عميل</button></div>
+  </form>
+</div>
+<div class="card">
+  <table class="table"><thead><tr><th>الاسم</th><th>الهاتف</th><th>الرصيد</th><th>إجراءات</th></tr></thead><tbody id="peopleBody"></tbody></table>
+</div>
+<div class="modal" id="personModal"><div class="sheet"><h3>تعديل</h3>
+<form onsubmit="savePersonEdit(event)" class="grid grid-2">
+  <input type="hidden" name="type" value="customers"><input type="hidden" name="id">
+  <div><label>الاسم</label><input name="name" required></div><div><label>الهاتف</label><input name="phone"></div>
+  <div class="grid"><button class="btn btn-primary" type="submit">حفظ</button><button class="btn btn-muted" type="button" onclick="document.querySelector('#personModal').classList.remove('open')">إلغاء</button></div>
+</form></div></div>
+<script>document.addEventListener('DOMContentLoaded', ()=>refreshPeople('customers'));</script>
+
+  </div></main>
+</div>
+<div class="toast"></div>
+<script src="app.js"></script>
+</body></html>

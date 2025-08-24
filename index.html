@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اللوحة - MicroPOS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body onload="seedIfEmpty(); requireAuth(); sidebar('home');">
+<button class="btn btn-muted toggle">القائمة</button>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="title">MicroPOS</div>
+      <span class="version">v2.0</span>
+    </div>
+    <div class="badge">المتجر: <b id="storeName">—</b></div>
+    <nav class="nav"></nav>
+    <div class="side-bottom">
+      <button class="btn btn-danger" id="btnLogout">تسجيل خروج</button>
+      <button class="btn btn-muted" id="btnExport">تصدير نسخة</button>
+      <label class="btn btn-muted">استيراد<input id="fileImport" type="file" accept="application/json" style="display:none"></label>
+    </div>
+  </aside>
+  <main class="content"><div class="container">
+    
+<div class="card">
+  <div class="header"><h2>مرحبًا بك 👋</h2><div class="badge">يمكنك التنقل من القائمة الجانبية</div></div>
+  <div class="grid grid-4">
+    <a class="card" href="inventory.html"><h3>المخزون</h3><div class="badge">إدارة المنتجات</div></a>
+    <a class="card" href="sales.html"><h3>فواتير البيع</h3><div class="badge">إنشاء وطباعة</div></a>
+    <a class="card" href="purchases.html"><h3>فواتير الشراء</h3><div class="badge">تحديث المخزون</div></a>
+    <a class="card" href="cash.html"><h3>الصندوق</h3><div class="badge">تحصيل وصرف</div></a>
+  </div>
+</div>
+<script>document.addEventListener('DOMContentLoaded',()=>{document.getElementById('storeName').textContent=(JSON.parse(localStorage.getItem('micropos_v2')||'{}').settings||{}).storeName||'متجر';});</script>
+
+  </div></main>
+</div>
+<div class="toast"></div>
+<script src="app.js"></script>
+</body></html>

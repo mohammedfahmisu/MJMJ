@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل الدخول - MicroPOS</title><link rel="stylesheet" href="style.css">
+<style>.login-wrap{min-height:100vh;display:grid;place-items:center}.login{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:24px;min-width:320px;max-width:420px;width:92%}.logo{display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:16px}</style></head>
+<body onload="">
+<div class="login-wrap"><div class="login">
+  <div class="logo"><h2>MicroPOS</h2> <span class="version">v2.0</span></div>
+  <form id="loginForm" class="grid grid-1">
+    <div><label>اسم المستخدم</label><input name="u" placeholder="admin" required></div>
+    <div><label>كلمة المرور</label><input name="p" type="password" placeholder="admin123" required></div>
+    <div class="grid"><button class="btn btn-primary" type="submit">دخول</button></div>
+    <div class="badge">المستخدم الافتراضي: <span class="kbd">admin</span> — كلمة المرور: <span class="kbd">admin123</span></div>
+  </form>
+</div></div>
+<div class="toast"></div>
+<script>
+const toast=(m)=>{ const t=document.querySelector('.toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2000) }
+document.getElementById('loginForm').addEventListener('submit',(e)=>{e.preventDefault();const u=e.target.u.value.trim();const p=e.target.p.value.trim();if(u==='admin'&&p==='admin123'){sessionStorage.setItem('auth','ok');location.href='index.html';}else{toast('بيانات دخول غير صحيحة');}});
+</script></body></html>

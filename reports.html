@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التقارير - MicroPOS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body onload="seedIfEmpty(); requireAuth(); sidebar('reports');">
+<button class="btn btn-muted toggle">القائمة</button>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="title">MicroPOS</div>
+      <span class="version">v2.0</span>
+    </div>
+    <div class="badge">المتجر: <b id="storeName">—</b></div>
+    <nav class="nav"></nav>
+    <div class="side-bottom">
+      <button class="btn btn-danger" id="btnLogout">تسجيل خروج</button>
+      <button class="btn btn-muted" id="btnExport">تصدير نسخة</button>
+      <label class="btn btn-muted">استيراد<input id="fileImport" type="file" accept="application/json" style="display:none"></label>
+    </div>
+  </aside>
+  <main class="content"><div class="container">
+    
+<div class="card">
+  <div class="header"><h2>ملخص سريع</h2><button class="btn btn-muted no-print" onclick="window.print()">توليد PDF</button></div>
+  <div class="grid grid-4">
+    <div class="card">المبيعات: <b id="rSales">0</b></div>
+    <div class="card">المشتريات: <b id="rPurch">0</b></div>
+    <div class="card">المصروفات: <b id="rExp">0</b></div>
+    <div class="card">الصندوق: <b id="rCash">0</b></div>
+  </div>
+  <div class="card">الربح/الخسارة: <b id="rProfit">0</b></div>
+</div>
+<div class="grid grid-2">
+  <div class="card"><h3>تفصيل المبيعات</h3>
+    <table class="table"><thead><tr><th>رقم</th><th>التاريخ</th><th>الإجمالي</th></tr></thead><tbody id="rSalesBody"></tbody></table>
+  </div>
+  <div class="card"><h3>تفصيل المشتريات</h3>
+    <table class="table"><thead><tr><th>رقم</th><th>التاريخ</th><th>الإجمالي</th></tr></thead><tbody id="rPurchBody"></tbody></table>
+  </div>
+</div>
+<script>document.addEventListener('DOMContentLoaded', refreshReports);</script>
+
+  </div></main>
+</div>
+<div class="toast"></div>
+<script src="app.js"></script>
+</body></html>
